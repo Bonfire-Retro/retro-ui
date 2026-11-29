@@ -127,8 +127,8 @@ describe('RetroComponent', () => {
     render(<RetroComponent anonymous={false} />);
 
     expect(screen.getByText(/Basic Retro/, {selector: 'span'})).toBeInTheDocument();
-    expect(RetroColumn).toHaveBeenCalledWith(expect.objectContaining({ category: mockRetro.template.categories[0] }), {});
-    expect(RetroColumn).toHaveBeenCalledWith(expect.objectContaining({ category: mockRetro.template.categories[1] }), {});
+    expect(RetroColumn).toHaveBeenCalledWith(expect.objectContaining({ category: mockRetro.template.categories[0] }), undefined);
+    expect(RetroColumn).toHaveBeenCalledWith(expect.objectContaining({ category: mockRetro.template.categories[1] }), undefined);
   });
 
   it('sorts thoughts by createdAt before passing to RetroColumn', () => {
@@ -163,7 +163,7 @@ describe('RetroComponent', () => {
         expect.objectContaining({
           thoughts: [thought2, thought1],
         }),
-        {}
+        undefined
     );
   });
 
@@ -172,7 +172,7 @@ describe('RetroComponent', () => {
 
         expect(RetroColumn).toHaveBeenCalledWith(
             expect.objectContaining({ sortValue: SortValue.TIME }),
-            {}
+            undefined
         );
     });
 
@@ -183,7 +183,7 @@ describe('RetroComponent', () => {
 
         expect(RetroColumn).toHaveBeenLastCalledWith(
             expect.objectContaining({ sortValue: SortValue.VOTES }),
-            {}
+            undefined
         );
     });
 
@@ -271,7 +271,7 @@ describe('RetroComponent', () => {
                     activeTab: 'Went Well',
                     showActionItems: true,
                 }),
-                {}
+                undefined
             );
         });
 
@@ -287,7 +287,7 @@ describe('RetroComponent', () => {
                 expect.objectContaining({
                     showActionItems: false,
                 }),
-                {}
+                undefined
             );
         });
 
@@ -297,7 +297,7 @@ describe('RetroComponent', () => {
                 expect.objectContaining({
                     activeTab: 'Went Well',
                 }),
-                {}
+                undefined
             );
         });
 
