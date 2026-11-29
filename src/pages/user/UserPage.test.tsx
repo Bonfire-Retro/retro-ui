@@ -108,11 +108,11 @@ describe('UserPage', () => {
       expect(TeamCard).toHaveBeenCalledTimes(2);
       expect(TeamCard).toHaveBeenCalledWith(
         { team: mockUser.teams[0] },
-        expect.anything()
+        undefined
       );
       expect(TeamCard).toHaveBeenCalledWith(
         { team: mockUser.teams[1] },
-        expect.anything()
+        undefined
       );
     });
   });
