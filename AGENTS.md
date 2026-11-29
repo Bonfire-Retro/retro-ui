@@ -10,7 +10,7 @@ See the [README](README.md) for how to run it.
 
 ## Before finishing
 
-Run `npm run test`, `npm run lint`, and `npm run build` — these three are what CI
+Run `pnpm run test`, `pnpm run lint`, and `pnpm run build` — these three are what CI
 enforces (lint fails on any warning). See `package.json` for the full script list.
 
 ## Non-obvious conventions
