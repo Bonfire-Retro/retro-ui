@@ -5,7 +5,7 @@ A modern web application for facilitating Agile retrospectives, built with React
 ## Prerequisites
 
 - Node.js 18+
-- npm
+- pnpm, via Corepack: run `corepack enable` once and the version pinned in `package.json` is used
 - Docker (optional, for containerized deployment)
 
 ## Running the Application
@@ -18,17 +18,17 @@ For active development with hot reloading:
 
 ```bash
 # Install dependencies
-npm install
+pnpm install
 
 # Run development server
-npm run dev
+pnpm run dev
 ```
 
 The app will be available at `http://localhost:3000`. API URL will default to `http://localhost:8080` (configured in `.env.local`).
 
 To override the API URL:
 ```bash
-VITE_BASE_API_URL=http://your-custom-api:8080 npm run dev
+VITE_BASE_API_URL=http://your-custom-api:8080 pnpm run dev
 ```
 
 ### Static File Server
@@ -37,16 +37,16 @@ For serving pre-built static files (production-like testing):
 
 ```bash
 # Build the application
-npm run build
+pnpm run build
 
 # Serve with Vite preview (recommended)
-npm run preview
+pnpm run preview
 ```
 
 Or use any static file server:
 ```bash
 # Install a static server globally (optional)
-npm install -g serve
+pnpm add -g serve
 
 # Serve the dist directory
 serve -s dist -l 8080
@@ -54,7 +54,7 @@ serve -s dist -l 8080
 
 API URL defaults to empty unless overridden at build time:
 ```bash
-VITE_BASE_API_URL=http://your-api:8080 npm run build
+VITE_BASE_API_URL=http://your-api:8080 pnpm run build
 ```
 
 ### Docker Container
