@@ -8,14 +8,14 @@ and what to expect when you open a pull request.
 
 - Node.js 22 (CI runs on Node 22; the README lists 18+ as a minimum, but match
   CI when in doubt)
-- npm
+- pnpm, via Corepack: run `corepack enable` once and the version pinned in `package.json` is used
 - Docker (optional, only needed for containerized/E2E testing)
 
 ## Getting Started
 
 ```bash
-npm install   # Install dependencies
-npm run dev   # Dev server with hot reload (http://localhost:3000)
+pnpm install   # Install dependencies
+pnpm run dev   # Dev server with hot reload (http://localhost:3000)
 ```
 
 The [README](README.md) has the details — other ways to run the app (static
@@ -33,16 +33,16 @@ preview, Docker) and environment-variable configuration.
 Run these before opening a PR — they mirror what CI enforces:
 
 ```bash
-npm run test    # Vitest unit/component tests
-npm run lint    # ESLint (fails on any warning: --max-warnings 0)
-npm run build   # tsc typecheck + Vite production build
+pnpm run test    # Vitest unit/component tests
+pnpm run lint    # ESLint (fails on any warning: --max-warnings 0)
+pnpm run build   # tsc typecheck + Vite production build
 ```
 
 Useful during development:
 
 ```bash
-npm run test:watch   # Re-run tests on change
-npm run preview      # Serve the production build locally
+pnpm run test:watch   # Re-run tests on change
+pnpm run preview      # Serve the production build locally
 ```
 
 ## Testing
@@ -60,7 +60,7 @@ npm run preview      # Serve the production build locally
 
 - **TypeScript + React** throughout. Prefer function components and hooks.
 - **Linting is enforced with zero tolerance for warnings.** The `lint` script
-  runs with `--max-warnings 0`, so CI fails on any warning. Run `npm run lint`
+  runs with `--max-warnings 0`, so CI fails on any warning. Run `pnpm run lint`
   and fix everything before pushing.
 - Follow the patterns already present in `src/` — match the surrounding code's
   naming, structure, and formatting.
@@ -97,8 +97,8 @@ author is the sole contributor.
 - Target the `main` branch.
 - Keep PRs focused on a single logical change where possible.
 - Make sure the CI pipeline passes. On every PR, CI runs:
-  - **test** — `npm run test`
-  - **lint** — `npm run lint`
+  - **test** — `pnpm run test`
+  - **lint** — `pnpm run lint`
   - **build** — production build + server compile
   - **build-image** — builds and pushes a `beta-<sha>` Docker image
   - **e2e** — runs the end-to-end suite against your built image
