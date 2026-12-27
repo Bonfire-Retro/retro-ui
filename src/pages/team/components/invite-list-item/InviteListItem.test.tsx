@@ -8,7 +8,7 @@ import {ToastType} from "../../../../context/toast/ToastContextTypes.ts";
 import {PropsWithChildren} from "react";
 
 interface MockRevalidator {
-    revalidate: ReturnType<typeof vi.fn>;
+    revalidate: Mock<() => Promise<void>>;
     state: RevalidationState;
 }
 
